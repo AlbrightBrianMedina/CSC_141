@@ -11,7 +11,7 @@ class Alien(Sprite):
         self.settings = ai_game.settings
 
         # Load the alien image and set its rect attribute.
-        self.image = pygame.image.load('12_a_ship_that_fires_bullets/images/pixel_enemy.png')
+        self.image = pygame.image.load('assignments/12_a_ship_that_fires_bullets/images/pixel_enemy.png')
         self.rect = self.image.get_rect()
 
         # Start each new alien near the top left of the screen.

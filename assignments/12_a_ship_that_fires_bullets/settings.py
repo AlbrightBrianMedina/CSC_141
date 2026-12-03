@@ -31,6 +31,13 @@ class Settings:
         # How quickly the alien point values increase
         self.score_scale = 1.5
 
+        #music and sound settings
+        self.main_music = 'assignments/12_a_ship_that_fires_bullets/images/retro_music.mp3'
+        self.bullet_sound = 'assignments/12_a_ship_that_fires_bullets/images/retro_laser.mp3'
+        self.explosion_sound = 'assignments/12_a_ship_that_fires_bullets/images/retro_explosion.mp3'
+
+        
+
         self.initialize_dynamic_settings()
 
     def initialize_dynamic_settings(self):

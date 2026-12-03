@@ -21,18 +21,32 @@ class AlienInvasion:
         self.settings = Settings()
         self.clock = pygame.time.Clock()
         
+        # Initialize the mixer for music
+        pygame.mixer.init()
+        
         self.screen = pygame.display.set_mode(
             (self.settings.screen_width, self.settings.screen_height))
         pygame.display.set_caption("Alien Invasion")
+
+        self.background = pygame.image.load('assignments/12_a_ship_that_fires_bullets/images/pixel_background.png')
+
+        # Load and play background music
+        pygame.mixer.music.load(self.settings.main_music) 
+        pygame.mixer.music.set_volume(0.8)  # Set volume (0.0 to 1.0)
+        pygame.mixer.music.play(-1)  # Loop indefinitely
+
         # Create an instance to store game statistics,
         # and create a scoreboard.
         self.stats = GameStats(self)
         self.sb = Scoreboard(self)
-
+        
         self.ship = Ship(self)
         self.bullets = pygame.sprite.Group()
         self.aliens = pygame.sprite.Group()
-        
+
+        self.explosion_sound = pygame.mixer.Sound(self.settings.explosion_sound)
+        self.bullet_sound = pygame.mixer.Sound(self.settings.bullet_sound)
+
         self._create_fleet()
 
         # Start Alien Invasion in an active state.
@@ -73,6 +87,17 @@ class AlienInvasion:
             elif event.type == pygame.MOUSEBUTTONDOWN:
                 mouse_pos = pygame.mouse.get_pos()
                 self._check_play_button(mouse_pos)
+
+                 # Controller button input
+            if self.joystick:
+                if event.type == pygame.JOYBUTTONDOWN:
+                    if self.joystick.get_button(0):  # A button will jump
+                        self.link.jump()
+                    #if self.joystick.get_button(3): # y button will quit
+                       # pygame.quit()
+                       # exit()
+                    if self.joystick.get_button(1): # b button will dash
+                        self.link.dash()
 
     def _check_play_button(self, mouse_pos):
         """Start a new game when the player clicks Play."""
@@ -122,6 +147,8 @@ class AlienInvasion:
         if len(self.bullets) < self.settings.bullets_allowed:
             new_bullet = Bullet(self)
             self.bullets.add(new_bullet)
+            self.bullet_sound.set_volume(0.2)
+            self.bullet_sound.play()  # Play firing sound
 
     def _create_fleet(self):
         """ Create the fleet of aliens """
@@ -195,8 +222,10 @@ class AlienInvasion:
         if collisions:
             for aliens in collisions.values():
                 self.stats.score += self.settings.alien_points * len(aliens)
-            self.sb.prep_score()   
+            #self.sb.prep_score()   
             self.sb.check_high_score() 
+            self.explosion_sound.set_volume(0.2)
+            self.explosion_sound.play()  # Play collision sound
 
         if not self.aliens:
             # Destroy existing bullets and create new fleet.
@@ -231,7 +260,12 @@ class AlienInvasion:
 
     def _update_screen(self):
         """Update images on the screen, and flip to the new screen."""
-        self.screen.fill(self.settings.bg_color)
+        #self.screen.fill(self.settings.bg_color)
+        #self.background.blit(self.background, self.background.get_rect())
+        self.rect1 = self.background.get_rect()
+        self.screen.blit(self.background, self.rect1)
+
+
         for bullet in self.bullets.sprites():
             bullet.draw_bullet()    
         self.ship.blitme()
