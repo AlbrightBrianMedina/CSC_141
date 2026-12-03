@@ -88,16 +88,6 @@ class AlienInvasion:
                 mouse_pos = pygame.mouse.get_pos()
                 self._check_play_button(mouse_pos)
 
-                 # Controller button input
-            if self.joystick:
-                if event.type == pygame.JOYBUTTONDOWN:
-                    if self.joystick.get_button(0):  # A button will jump
-                        self.link.jump()
-                    #if self.joystick.get_button(3): # y button will quit
-                       # pygame.quit()
-                       # exit()
-                    if self.joystick.get_button(1): # b button will dash
-                        self.link.dash()
 
     def _check_play_button(self, mouse_pos):
         """Start a new game when the player clicks Play."""
